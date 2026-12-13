@@ -554,7 +554,7 @@ footer a{color:var(--brass);}
   <a class="back-link" href="./">&larr; Coffee Can Screener</a>
   <span class="kicker">Founder's Stockpicks</span>
   <h1>Founder's Stockpicks</h1>
-  <div class="meta">Snapshot: 21 Nov 2026, 04:08 &middot; 20 companies &middot; figures in &#8377; Cr (1 crore = &#8377;1,00,00,000)</div>
+  <div class="meta">Snapshot: 13 Dec 2026, 16:57 &middot; 20 companies &middot; figures in &#8377; Cr (1 crore = &#8377;1,00,00,000)</div>
   <p class="thesis">Founder-led companies picked by hand, shown on the same scorecard as the screener:
     revenue growth and return on capital for each of the last nine years, cash conversion, valuation
     and a governance audit. A pick does not have to pass the screener&rsquo;s two rules &mdash; the
@@ -930,11 +930,13 @@ footer a{color:var(--brass);}
 #fpt .rpt-table td{padding:6px 8px;border-bottom:1px solid var(--hair);font-family:var(--sans);font-size:12px;
   color:var(--dim);white-space:normal;vertical-align:top;}
 @media (min-width:640px){#fpt .btn{min-height:36px;padding:6px 16px;flex:none;}}
+
+#fpt .ar-tag{font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--faint);border:1px solid var(--hair2);border-radius:3px;padding:0 3px;vertical-align:middle}
 </style>
 <div id="fpt">
 <section class="anatomy" id="anatomy" aria-labelledby="anatomyTitle"></section>
 <div class="tier-legend"><span>Tiers are the screener's, from the two nine-year scores: <b>9iner</b> = 9/9 on both revenue and ROCE; <b>Dirty 9iner</b> = one gate 9/9 and the other 8/9; <b>8eighter</b> = 8/9 on both; <b>Dirty 8eighter</b> = one 8 and one 7. The CFO&divide;PAT column does not decide the tier.</span></div>
-<div class="table-wrap"><table class="cc"><thead><tr><th class="chev-col"></th><th class="stk">Stock</th><th class="num" title="Years of the last nine with revenue growth above 10%">Rev<br>score</th><th class="num" title="Years of the last nine with ROCE above 15%">ROCE<br>score</th><th class="num" title="Latest-year ROCE on average capital employed">ROCE<br>latest</th><th class="num" title="Median of the yearly ROCE in the chart">ROCE<br>median</th><th class="num" title="Cumulative cash from operations divided by cumulative profit after tax over the chart's years">CFO&divide;PAT<br>10 yrs</th><th class="num" title="Compound annual growth in sales from the first to the last year of the chart">Sales<br>CAGR</th><th class="num" title="Latest operating (EBITDA) margin">Ops mgn<br>latest</th><th class="num" title="Median operating margin over the chart's years">Ops mgn<br>median</th><th class="num" title="Latest net profit margin">Net mgn<br>latest</th><th class="num" title="Median net margin over the chart's years">Net mgn<br>median</th><th class="num">P/E</th><th class="num">Price<br>&#8377;</th><th class="num">Mkt cap<br>&#8377; Cr</th><th class="num" title="Related-party transaction audit: a read of the company's dealings with people connected to it, scored 0 Clean to 3 Red Flag. Audit pending means none is published yet.">RPT<br>audit</th><th class="cls">Class</th></tr></thead><tbody id="ccBody"></tbody></table></div>
+<div class="table-wrap"><table class="cc"><thead><tr><th class="chev-col"></th><th class="stk">Stock</th><th class="num" title="Years of the last nine with revenue growth above 10%">Rev<br>score</th><th class="num" title="Years of the last nine with ROCE above 15%">ROCE<br>score</th><th class="num" title="Latest-year ROCE on average capital employed">ROCE<br>latest</th><th class="num" title="Median of the yearly ROCE in the chart">ROCE<br>median</th><th class="num" title="Cumulative cash from operations divided by cumulative profit after tax over the chart's years">CFO&divide;PAT<br>10 yrs</th><th class="num" title="Compound annual growth in sales from the first to the last year of the chart">Sales<br>CAGR</th><th class="num" title="Latest operating (EBITDA) margin">Ops mgn<br>latest</th><th class="num" title="Median operating margin over the chart's years">Ops mgn<br>median</th><th class="num" title="Latest net profit margin">Net mgn<br>latest</th><th class="num" title="Median net margin over the chart's years">Net mgn<br>median</th><th class="num">P/E</th><th class="num">Price<br>&#8377;</th><th class="num">Mkt cap<br>&#8377; Cr</th><th class="num" title="Related-party transaction audit: a read of the company's dealings with people connected to it, scored 0 Clean to 3 Red Flag. Audit pending means none is published yet.">RPT<br>audit</th><th class="cls">Class</th><th class="num" title="Management delivery rate: promises kept divided by promises resolved, from earnings calls (annual reports for companies with no calls, marked AR). Click to sort.">Mgmt<br>score</th></tr></thead><tbody id="ccBody"></tbody></table></div>
 <p class="sub">Median, CFO&divide;PAT and CAGR run over the ten annual figures in the chart (FY2017&ndash;26; Hexaware 2016&ndash;25 calendar years), which is nine years of growth; Archean has eight, Amara Raja seven and TCPL six. ROCE is on average capital employed, as on the site. Ops is operating profit before depreciation over sales. Price is as of 19 Nov 2026; market cap and P/E are from the data pull. Values marked * (Kovai) are from the research report. Hover a column heading for its definition. The cash conversion cycle is receivable plus inventory days less payable days, computed as the site computes it. A tier describes the last nine to ten years; the class describes the current four tests, so the two can disagree (Caplin Point is a 9iner and a near miss on cash conversion; Poly Medicure is a Dirty 9iner and a bet because its ROCE fell to 14.0% this year).</p>
 <div class="viz-tooltip" id="vizTip" role="tooltip"></div>
 </div></template>
@@ -1676,6 +1678,19 @@ function peText(pe){
   var c = pe<25 ? 'var(--gain)' : pe<30 ? 'var(--gain-soft)' : pe<35 ? 'var(--brass)' : 'var(--critical)';
   return '<span style="color:'+c+'">'+pe.toFixed(1)+'</span>';
 }
+function mgmtRate(s){
+  var m = s && s.mgmt;
+  return (m && m.delivery_rate!==null && m.delivery_rate!==undefined) ? m.delivery_rate : null;
+}
+function mgmtScoreCell(s){
+  var m = s.mgmt, r = mgmtRate(s);
+  if(!m) return '<td class="num"><span class="na">&mdash;</span></td>';
+  if(r===null) return '<td class="num" title="'+escapeAttr(m.label+': too few promises have been tested against a later call or filing to score')+'"><span class="na">&mdash;</span></td>';
+  var color = m.label==='Strong' ? 'var(--gain)' : m.label==='Mixed' ? 'var(--brass)' : 'var(--loss)';
+  var c = m.counts||{}, ar = m.basis==='annual_report_only';
+  var tip = 'Management delivery rate: promises kept divided by promises resolved ('+(c.kept||0)+' kept, '+(c.slipped||0)+' slipped, '+(c.broken||0)+' broken). Label: '+m.label+(ar?'. Read from annual reports only, no earnings calls.':'.');
+  return '<td class="num" style="color:'+color+'" title="'+escapeAttr(tip)+'">'+Math.round(r*100)+'%'+(ar?' <span class="ar-tag">AR</span>':'')+'</td>';
+}
 function buildRow(s){
   var tierPill = s.tier ? '<span class="tier-pill" style="color:'+(TIER_COLORS[s.tier]||'var(--dim)')+';border-color:'+(TIER_COLORS[s.tier]||'var(--hair2)')+'">'+escapeHtml(tierLabel(s.tier))+'</span>' : '';
   var cfp = !isn(s.cfo_pat_ratio) ? s.cfo_pat_ratio.toFixed(2)+'×'+dg(s,'cfo_pat_ratio') : '<span class="na">&mdash;</span>';
@@ -1693,19 +1708,21 @@ function buildRow(s){
   out += '<td class="num">'+(isn(s.price)?'<span class="na">&mdash;</span>':'₹'+s.price.toLocaleString('en-IN',{maximumFractionDigits:s.price>=1000?0:1}))+'</td>';
   out += '<td class="num">'+(isn(s.mcap)?'<span class="na">&mdash;</span>':s.mcap.toLocaleString('en-IN'))+'</td>';
   out += '<td>'+rptPill(s.rpt_score, s.rpt_score_display)+'</td>';
-  out += '<td>'+clsChip(s.cls)+'</td></tr>';
+  out += '<td>'+clsChip(s.cls)+'</td>';
+  out += mgmtScoreCell(s) + '</tr>';
   return out;
 }
 (function(){
   var order = TIER_ORDER.concat([null,'NA']);
   function gk(d){ return d.unscored ? 'NA' : (d.tier||null); }
   var SORT = {col:null, dir:1};
-  var KEYS = {1:'name',2:'rev_score',3:'roce_score',4:'roce_last',5:'roce_med',6:'cfo_pat_ratio',7:'cagr',8:'opm_last',9:'opm_med',10:'npm_last',11:'npm_med',12:'pe',13:'price',14:'mcap',15:'rpt_score',16:'cls'};
+  var KEYS = {1:'name',2:'rev_score',3:'roce_score',4:'roce_last',5:'roce_med',6:'cfo_pat_ratio',7:'cagr',8:'opm_last',9:'opm_med',10:'npm_last',11:'npm_med',12:'pe',13:'price',14:'mcap',15:'rpt_score',16:'cls',17:'mgmt_rate'};
   var ASC_FIRST = {1:1,12:1,15:1,16:1};
   var CLS_RANK = {'Investment':0,'Near miss':1,'Bet':2,'na':3};
   function sval(d,c){
     var k = KEYS[c], v = d[k];
     if(k==='cls') return CLS_RANK[v];
+    if(k==='mgmt_rate') return mgmtRate(d);
     if(v===null||v===undefined) return null;
     if(k==='pe' && v<0) return null;
     return v;
@@ -1735,7 +1752,7 @@ function buildRow(s){
         if(!rows.length) return;
         var label = t==='NA' ? 'Not scored (stale data, or a bank)' : t ? tierLabel(t) : 'No tier (does not clear the coffee-can gates)';
         var colr = (t && t!=='NA') ? (TIER_COLORS[t]||'var(--dim)') : 'var(--faint)';
-        html += '<tr class="grp"><td colspan="17" style="padding:18px 0 6px;border-bottom:1px solid var(--hair2);"><div style="position:sticky;left:12px;width:max-content;max-width:calc(100vw - 56px)"><span style="display:inline-block;width:11px;height:11px;border-radius:2px;background:'+colr+';margin-right:8px;vertical-align:middle;"></span><span style="font-family:var(--serif);font-size:17px;font-weight:700;">'+escapeHtml(label)+'</span> <span class="sub">&middot; '+rows.length+(rows.length===1?' stock':' stocks')+'</span></div></td></tr>';
+        html += '<tr class="grp"><td colspan="18" style="padding:18px 0 6px;border-bottom:1px solid var(--hair2);"><div style="position:sticky;left:12px;width:max-content;max-width:calc(100vw - 56px)"><span style="display:inline-block;width:11px;height:11px;border-radius:2px;background:'+colr+';margin-right:8px;vertical-align:middle;"></span><span style="font-family:var(--serif);font-size:17px;font-weight:700;">'+escapeHtml(label)+'</span> <span class="sub">&middot; '+rows.length+(rows.length===1?' stock':' stocks')+'</span></div></td></tr>';
         rows.forEach(function(s){ html += buildRow(s); });
       });
     }
@@ -1838,7 +1855,7 @@ function buildRow(s){
   window.addEventListener('scroll', function(){ if(pinned) hide(); }, true);
 })();
 
-var ANATOMY_SAMPLE = {sym:'EXAMPLE', name:'Example Industries', tier:'9iner', rev_score:9, roce_score:8, roce_last:24.2, roce_med:22.0,
+var ANATOMY_SAMPLE = {mgmt:{label:'Mixed', delivery_rate:0.55, basis:'calls', counts:{kept:22, slipped:13, broken:5}}, sym:'EXAMPLE', name:'Example Industries', tier:'9iner', rev_score:9, roce_score:8, roce_last:24.2, roce_med:22.0,
   cfo_pat_ratio:0.66, cfo_pat_label:'3/10', cagr:16.0, opm_last:21.5, opm_med:20.2, npm_last:14.8, npm_med:13.9, pe:24.2, price:1250, mcap:18400,
   rpt_score:2, rpt_score_display:'2', cls:'Near miss', dag:[], unscored:false};
 function anatomyLegendHtml(){
@@ -1866,8 +1883,10 @@ function anatomyLegendHtml(){
      'A read of the company\'s related-party dealings from its own annual reports, scored 0 Clean to 3 Red Flag. Audit pending means none has been published yet.'],
     ['Class', clsChip(S.cls),
      'Four tests on the latest figures: margin, ROCE, cash conversion and growth. Investment passes all four, Near miss fails one, Bet fails two or more.'],
-    ['Management', '<span class="mg-chip Weak" style="margin:0">Weak</span>',
-     'In the open row: how often the company did what it said on its earnings calls (or in its annual reports), with the promises listed. Read the labels against other companies, not against 100%.']
+    ['Mgmt score', '<span style="color:var(--brass)">55%</span>',
+     'How often the company did what it said: promises kept divided by promises resolved, from its earnings calls. Strong is 70% or more, Mixed 50 to 70, Weak under 50. AR beside a score means it was read from annual reports only. Sort on it to rank companies; compare them with each other, since most score below 50%.'],
+    ['Management tab', '<span class="mg-chip Weak" style="margin:0">Weak</span>',
+     'In the open row: the promises behind the score, what was said and what happened, with a written read.']
   ];
   return '<div class="anatomy-legend">' + items.map(function(it){
     return '<div class="anatomy-item"><div class="anatomy-chip">'+it[1]+'</div>'+
